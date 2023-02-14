@@ -40,7 +40,7 @@ testpaths =
 ```
 > It just tills `pytest` to be verbose "log more info" and to look for the tests under the `./tests` folder
 
-- Create a test file "test_pytest_qatuch_plugin.py" under the  `./tests`foleder and add the following code 
+- Create a test file "test_pytest_qatuch_plugin.py" under the  `./tests`foleder and add the following code
 ```python
 import pytest
 
@@ -74,10 +74,10 @@ pytest
 ### Create a testrun in your [qatouch](https://www.qatouch.com/) project, and save the needed configurations
 * Log to your [qatouch portal](https://login.qatouch.com/signin) and open one of your projects or create a dummy one
 * Create or open a test run with all or some of your test cases
-* In the test run header press the "Config" button 
-
+* In the test run header press the "Config" button
+![test run header](./images/testrun-header.png)
 * Save the configuration values that appear in the `webdriver.io` or `cypress` tab as they will be used in the following steps
-
+![the configurations](./images/inteagtation-config.png)
 ### Link your [pytest](https://docs.pytest.org/) project by your [qatouch](https://www.qatouch.com/) testrun
 
 ### Run [pytest](https://docs.pytest.org/) :tada:
