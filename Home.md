@@ -38,8 +38,45 @@ testpaths =
     tests
 
 ```
+> It just tills `pytest` to be verbose "log more info" and to look for the tests under the `./tests` folder
 
-### Create a test run in your [qatouch](https://www.qatouch.com/) project, and save the need configurations
+- Create a test file "test_pytest_qatuch_plugin.py" under the  `./tests`foleder and add the following code 
+```python
+import pytest
+
+def test_for_testcase_0001():
+    # Whatever the things you do here, in the end it will be a passed test
+    assert 1+1+1 == 3
+
+
+def test_for_testcase_0002():
+    # Whatever the things you do here, in the end it will be a failed test
+    assert 1+1+1 == 1
+
+
+@pytest.mark.parametrize(
+    "num1,num2",
+    [
+        pytest.param(8, 10),
+        pytest.param(0, 10)),
+        pytest.param(1, 4),
+    ],
+)
+def test_sum_greater_than10(num1, num2):
+    assert num1+num2 >= 10
+
+```
+- Run[pytest](https://pypi.org/project/pytest/) to make sure everything work fine
+```bash
+pytest
+```
+
+### Create a testrun in your [qatouch](https://www.qatouch.com/) project, and save the needed configurations
+* Log to your [qatouch portal](https://login.qatouch.com/signin) and open one of your projects or create a dummy one
+* Create or open a test run with all or some of your test cases
+* In the test run header press the "Config" button 
+
+* Save the configuration values that appear in the `webdriver.io` or `cypress` tab as they will be used in the following steps
 
 ### Link your [pytest](https://docs.pytest.org/) project by your [qatouch](https://www.qatouch.com/) testrun
 
