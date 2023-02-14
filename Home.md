@@ -36,7 +36,6 @@ addopts =
 
 testpaths =
     tests
-
 ```
 > It just tills `pytest` to be verbose "log more info" and to look for the tests under the `./tests` folder
 
@@ -123,21 +122,52 @@ def test_sum_greater_than10(num1, num2):
 
 Create a [pytest configuration file](https://docs.pytest.org/en/7.1.x/reference/customize.html#pytest-ini) with your configurations "Here I will use a `pytest.ini` file, so create one and add the following configurations"
 
-* Update the [pytest configuration file](https://docs.pytest.org/en/7.1.x/reference/customize.html#pytest-ini) with your qatouch configurations in your `pytest.ini` add the following
+* Update the [pytest configuration file](https://docs.pytest.org/en/7.1.x/reference/customize.html#pytest-ini) with your qatouch configurations in your `pytest.ini` and add the following
 
 ```ini
 [pytest]
 
+qatouch: <True/False>
+qatouch-subdomain: <YourDomain>
+qatouch-api-token: <YourToken>
+qatouch-project-key: <YourProjectKey>
+qatouch-testrun-key: <YourTestRunKey>
+
+
 
 addopts =
     --verbose
+    --qatouch= <True/False>
+    --qatouch-subdomain= <YourDomain>
+    --qatouch-api-token= <YourToken>
+    --qatouch-project-key= <YourProjectKey>
+    --qatouch-testrun-key= <YourTestRunKey>
 
 
 testpaths =
     tests
+```
+> **:information_source: Note** 
+> In my case I will link the following test cases from my [qatouch portal](https://login.qatouch.com/signin)
+> ```ini
+[pytest]
+
+qatouch: <True/False>
+qatouch-subdomain: <YourDomain>
+qatouch-api-token: <YourToken>
+qatouch-project-key: <YourProjectKey>
+qatouch-testrun-key: <YourTestRunKey>
 
 
 
+addopts =
+    --verbose
+    --qatouch= <True/False>
+    --qatouch-subdomain= <YourDomain>
+    --qatouch-api-token= <YourToken>
+    --qatouch-project-key= <YourProjectKey>
+    --qatouch-testrun-key= <YourTestRunKey>
+```
 
 
 ### Run [pytest](https://docs.pytest.org/) :tada:
