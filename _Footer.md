@@ -1,2 +1,1 @@
-[Qatouch](https://www.qatouch.com/)
-[Pytest](https://docs.pytest.org/)
+[Qatouch](https://www.qatouch.com/) || [Pytest](https://docs.pytest.org/) || [Installation](https://github.com/MohamedRaslan/pytest-qatouch#Installation)
