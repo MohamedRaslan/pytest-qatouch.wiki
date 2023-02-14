@@ -1,6 +1,6 @@
 **[Pytest-qatouch](https://pypi.org/project/pytest-qatouch/) is a [pytest](https://docs.pytest.org/) plugin that automatically reports your [pytest](https://docs.pytest.org/) execution to your [qatouch](https://www.qatouch.com/) project.**
 
-> **Hey! :wave: You can checkout this video to get started or read the following sections**
+> **Hey! :wave: You can check out this video to get started or read the following sections**
 >  [![Qatouch integration with pytest](images/Thumbnail.png)](https://www.youtube.com/watch?v=tC_qbNr_M0k 'Qatouch integration with pytest')
 
 
@@ -12,10 +12,10 @@ mkdir pytest-qatouch-example
 code ./pytest-qatouch-example
 ```
 
-- [Optional step] Create a new python virtual environment, activate it and update pip with other tools or use your current enviroment and skip this step
+- [Optional step] Create a new python virtual environment, activate it and update pip with other tools or use your current environment and skip this step
 ```bash
 python -m venv env
-env/Scripts/activate.bat # For windows or env/Scripts/activate.sh for linux
+env/Scripts/activate.bat # For windows or env/Scripts/activate.sh for Linux
 python -m pip install -U pip wheel setuptool
 ```
 
@@ -44,12 +44,12 @@ testpaths =
 import pytest
 
 def test_for_testcase_0001():
-    # Whatever the things you do here, in the end it will be a passed test
+    # Whatever the things you do here, in the end, it will be a passed test
     assert 1+1+1 == 3
 
 
 def test_for_testcase_0002():
-    # Whatever the things you do here, in the end it will be a failed test
+    # Whatever the things you do here, in the end, it will be a failed test
     assert 1+1+1 == 1
 
 
