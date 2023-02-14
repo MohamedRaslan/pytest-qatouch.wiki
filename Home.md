@@ -157,8 +157,8 @@ testpaths =
 > **:information_source: Note** 
 > You can override any value in the configuration file while running `pytest` from the cli like for example
 > If enabled `qatouch` and want to disable it or change the default `testrun-key` you add in the configuration file you can do like the following 
-> `pytest --qatouch=False`
-> `pytest --qatouch-testrun-key=<AnotherTestRunKey>`
+> - `pytest --qatouch=False`
+> - `pytest --qatouch-testrun-key=<AnotherTestRunKey>`
 
 
 ### Run [pytest](https://docs.pytest.org/) :tada:
