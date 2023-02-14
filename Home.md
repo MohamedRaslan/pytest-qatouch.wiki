@@ -37,7 +37,7 @@ addopts =
 testpaths =
     tests
 ```
-> It just tills `pytest` to be verbose "log more info" and to look for the tests under the `./tests` folder
+> It just tells `pytest` to be verbose "log more info" and to look for the tests under the `./tests` folder
 
 - Create a test file "test_pytest_qatuch_plugin.py" under the `./tests` folder and add the following code
 ```python
