@@ -78,6 +78,16 @@ pytest
 ![test run header](./images/testrun-header.png)
 * Save the configuration values that appear in the `webdriver.io` or `cypress` tab as they will be used in the following steps
 ![the configurations](./images/inteagtation-config.png)
+
+
+> **:information_source: Note** 
+> At this point you know the values for
+> * `qatouch-subdomain:` which is the `domain` you retrieved for `webdriver.io` or `cypress` tab    
+> * `qatouch-api-token:` which is the `apiToken` you retrieved for `webdriver.io` or `cypress` tab
+> * `qatouch-project-key:` which is the `projectKey` you retrieved for `webdriver.io` or `cypress` tab
+> * `qatouch-testrun-key:` which is the `testRunId` you retrieved for `webdriver.io` or `cypress` tab  
+
+
 ### Link your [pytest](https://docs.pytest.org/) project by your [qatouch](https://www.qatouch.com/) testrun
 
 ### Run [pytest](https://docs.pytest.org/) :tada:
