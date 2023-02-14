@@ -127,14 +127,6 @@ Create a [pytest configuration file](https://docs.pytest.org/en/7.1.x/reference/
 ```ini
 [pytest]
 
-qatouch: <True/False>
-qatouch-subdomain: <YourDomain>
-qatouch-api-token: <YourToken>
-qatouch-project-key: <YourProjectKey>
-qatouch-testrun-key: <YourTestRunKey>
-
-
-
 addopts =
     --verbose
     --qatouch= <True/False>
@@ -147,18 +139,9 @@ addopts =
 testpaths =
     tests
 ```
-> **:information_source: Note** 
-> In my case I will link the following test cases from my [qatouch portal](https://login.qatouch.com/signin)
-> ```ini
+Or you can do the following
+```ini
 [pytest]
-
-qatouch: <True/False>
-qatouch-subdomain: <YourDomain>
-qatouch-api-token: <YourToken>
-qatouch-project-key: <YourProjectKey>
-qatouch-testrun-key: <YourTestRunKey>
-
-
 
 addopts =
     --verbose
@@ -167,8 +150,30 @@ addopts =
     --qatouch-api-token= <YourToken>
     --qatouch-project-key= <YourProjectKey>
     --qatouch-testrun-key= <YourTestRunKey>
+
+testpaths =
+    tests
+```
+> **:information_source: Note** 
+> You can override any value in the configuration file while running `pytest` from the cli like for example
+> If enabled `qatouch` and want to disable it or change the default `testrun-key` you add in the configuration file you can do like the following 
+```bash
+pytest --qatouch=False
+```
+```bash
+pytest --qatouch-testrun-key=<AnotherTestRunKey>
 ```
 
 
 ### Run [pytest](https://docs.pytest.org/) :tada:
 Just run `pytest` in your terminal, and after it finishes it should report your execution to your [qatouch portal](https://login.qatouch.com/signin)
+
+
+### Some final notes
+* If you want to have multiple configurations (different combinations of configurations for different purposes ), you need to create differently file for each one and pass that file to `pytest` while running from the cli, like the following 
+
+```bash
+pytest -c .\qatouch-config.ini # or any-custom-file.ini
+
+```
+
