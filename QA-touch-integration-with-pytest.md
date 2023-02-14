@@ -1,8 +1,7 @@
 # [Pytest-qatouch](https://pypi.org/project/pytest-qatouch/) is a [pytest](https://docs.pytest.org/) plugin that automatically reports your [pytest](https://docs.pytest.org/) execution to your [qatouch](https://www.qatouch.com/) project.
 
 > **Hey! :wave: You can checkout this video to get started or read the following sections**
->
->  [![Qatouch integration with pytest](.github/images/Thumbnail.png)](https://www.youtube.com/watch?v=tC_qbNr_M0k 'Qatouch integration with pytest')
+>  [![Qatouch integration with pytest](images/Thumbnail.png)](https://www.youtube.com/watch?v=tC_qbNr_M0k 'Qatouch integration with pytest')
 
 
 # Get started
