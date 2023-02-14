@@ -26,7 +26,7 @@ pip install pytest pytest-qatouch
 
 - Create a [pytest configuration file](https://docs.pytest.org/en/7.1.x/reference/customize.html#pytest-ini) with your configurations "Here I will use a `pytest.ini` file, so create one and add the following configurations"
 
-```bash
+```ini
 [pytest]
 
 
@@ -90,9 +90,55 @@ pytest
 
 ### Link your [pytest](https://docs.pytest.org/) project by your [qatouch](https://www.qatouch.com/) testrun
 
-* Open the previously created test file "test_pytest_qatuch_plugin.py" and mark each test by the corresponding test case in your [qatouch portal](https://login.qatouch.com/signin) like 
+* Open the previously created test file "test_pytest_qatuch_plugin.py" and mark each test by the corresponding test case in your [qatouch portal](https://login.qatouch.com/signin) like int he code below
+```python
+import pytest
+from pytest_qatouch import qatouch # need to import this to mark each test and let pytest know each test corresponds to what in qatouch
+
+@qatouch.TR(1) # Which corresponds to the test case TC0001/TR0001 
+def test_for_testcase_0001():
+    # Whatever the things you do here in the end it will be a passed test
+    assert 1+1+1 == 3
+
+@qatouch.TR(2) # Which corresponds to the test case TC0002/TR0002 
+def test_for_testcase_0002():
+    # Whatever the things you do here in the end it will be a failed test
+    assert 1+1+1 == 1
+
+
+@pytest.mark.parametrize(
+    "num1,num2",
+    [
+        pytest.param(8, 10,marks=qatouch.TR(3)), # Which corresponds to the test case TC0003/TR0003 
+        pytest.param(0, 10,marks=qatouch.TR(4)), # Which corresponds to the test case TC0004/TR0004 
+        pytest.param(1, 4,marks=qatouch.TR(5)),  # Which corresponds to the test case TC0005/TR0005 
+    ],
+)
+def test_sum_greater_than10(num1, num2):
+    assert num1+num2 >= 10
+```
+
 > **:information_source: Note** In my case I will link the following test cases from my [qatouch portal](https://login.qatouch.com/signin)
-> ![the configurations](./images/integration-config.png)
+> ![the test cases](./images/linked-test-cases.png)
+
+Create a [pytest configuration file](https://docs.pytest.org/en/7.1.x/reference/customize.html#pytest-ini) with your configurations "Here I will use a `pytest.ini` file, so create one and add the following configurations"
+
+* Update the [pytest configuration file](https://docs.pytest.org/en/7.1.x/reference/customize.html#pytest-ini) with your qatouch configurations in your `pytest.ini` add the following
+
+```ini
+[pytest]
+
+
+addopts =
+    --verbose
+
+
+testpaths =
+    tests
+
+
+
 
 
 ### Run [pytest](https://docs.pytest.org/) :tada:
+Just run `pytest` in your terminal, and after it finishes it should report your execution to your [qatouch portal](https://login.qatouch.com/signin)
